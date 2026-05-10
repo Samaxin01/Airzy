@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airzy-Withdraw</title>
+
+<style>
+body {
+    margin: 0;
+    background: #0d0d0f;
+    color: #fff;
+    font-family:  Inter, Poppins, system-ui, Arial;
+}
+h2{
+    text-align: center;
+}
+
+.container {
+    max-width: 420px;
+    margin: auto;
+    padding: 15px;
+}
+
+.card {
+    background: #141416;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+input, select {
+    width: 92%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #1c1c20;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+}
+
+.btn {
+    background: #ffd600;
+    color: #000;
+    padding: 12px;
+    text-align: center;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.history {
+    font-size: 13px;
+    color: #ccc;
+}
+
+.button1 h3{
+    background: red;
+    width: 20%;
+    text-align: center;
+    font-size: 0.9em;
+    font-weight: 500;
+    border-radius: 0.8em;
+}
+/* PAGE */
+
+.page{
+    padding:20px;
+}
+
+.card{
+    background:#17171b;
+    border:1px solid #26262d;
+    border-radius:20px;
+    padding:20px;
+    margin-top:20px;
+}
+
+/* WITHDRAW BUTTON */
+
+.withdraw-btn{
+    background:#f7d37a;
+    color:black;
+
+    padding:14px;
+    border-radius:14px;
+
+    text-align:center;
+    font-weight:bold;
+
+    margin-top:15px;
+
+    cursor:pointer;
+
+    transition:0.2s;
+}
+
+.withdraw-btn:active{
+    transform:scale(0.97);
+}
+
+.withdraw-btn.disabled{
+    opacity:0.4;
+    pointer-events:none;
+}
+
+/* POPUP */
+
+.overlay{
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,0.75);
+    backdrop-filter:blur(10px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+}
+
+/* POPUP CARD */
+
+.popup{
+    width:300px;
+
+    background:#1b1b20;
+
+    border-radius:28px;
+
+    padding:25px;
+
+    text-align:center;
+
+    border:1px solid #2f2f37;
+
+    box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* TITLE */
+
+.title{
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+/* TEXT */
+
+.text{
+    color:#b7b7bd;
+    font-size:14px;
+    line-height:1.5;
+
+    margin-bottom:20px;
+}
+
+/* COUNTDOWN */
+
+.count{
+    font-size:42px;
+    font-weight:bold;
+
+    color:#ffd600;
+
+    margin-bottom:12px;
+
+    animation:pulse 1s infinite;
+}
+
+/* LIVE CLOCK */
+
+.live{
+    color:#8f8f95;
+    font-size:14px;
+
+    margin-top:10px;
+}
+
+/* STATUS */
+
+.status{
+    margin-top:10px;
+    color:#5aff89;
+    font-size:14px;
+}
+
+/* ANIMATION */
+
+@keyframes pulse{
+
+    0%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:0.6;
+    }
+
+    100%{
+        opacity:1;
+    }
+
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="button1">
+    <h3 onclick="window.location.href='convert.html'">Back</h3>
+</div>
+<h2>Withdraw</h2>
+
+<div class="withdraw-btn disabled" id="withdrawBtn">
+            Withdraw Now
+        </div>
+
+        <div class="status" id="status">
+            Withdrawals Locked
+        </div>
+
+<!-- BALANCE -->
+<div class="card">
+    <div>Airtime Balance: ₦<span id="usd">loading...</span></div>
+</div>
+
+<!-- FORM -->
+<div class="card">
+
+    <select id="network">
+        <option value="">Select Network</option>
+        <option>MTN</option>
+        <option>Airtel (Unavailable)</option>
+        <option>Glo (Unavailable)</option>
+    </select>
+
+    <input type="text" id="number" placeholder="Phone Number (+234)">
+    <input type="text" id="name" placeholder="Re-type Network to confirm (MTN)">
+    <input type="number" id="amount" placeholder="Amount (₦)">
+
+    <div class="btn" id="btn" onclick="withdraw()">Withdraw</div>
+
+</div>
+
+<!-- HISTORY -->
+<div class="card">
+    <h3>Withdrawal History</h3>
+    <div id="history"></div>
+</div>
+
+</div>
+
+<!-- POPUP -->
+
+<div class="overlay" id="overlay">
+
+    <div class="popup">
+
+        <div class="title">
+            Withdrawals Locked
+        </div>
+
+        <div class="text">
+            Withdrawals reopen in:
+        </div>
+
+        <div class="count" id="count">
+            00:00:00
+        </div>
+
+        <div class="live" id="liveClock">
+            Loading...
+        </div>
+
+    </div>
+
+</div>
+
+
+<script type="module" src="withdraw.js"></script>
+<script>
+
+const overlay = document.getElementById("overlay");
+const count = document.getElementById("count");
+const liveClock = document.getElementById("liveClock");
+const withdrawBtn = document.getElementById("withdrawBtn");
+const statusText = document.getElementById("status");
+
+
+// MULTIPLE WITHDRAW WINDOWS
+
+const windows = [
+
+    {
+        openHour:11,
+        openMinute:20,
+        closeHour:12,
+        closeMinute:0
+    },
+
+    {
+        openHour:16,
+        openMinute:0,
+        closeHour:16,
+        closeMinute:30
+    },
+
+    {
+        openHour:21,
+        openMinute:0,
+        closeHour:21,
+        closeMinute:15
+    }
+
+];
+
+
+// UPDATE EVERY SECOND
+
+setInterval(() => {
+
+    // REAL WAT TIME
+
+    const now = new Date();
+
+    const watNow = new Date(
+        now.toLocaleString("en-US", {
+            timeZone:"Africa/Lagos"
+        })
+    );
+
+
+    // LIVE CLOCK
+
+    liveClock.innerText =
+        watNow.toLocaleTimeString("en-US", {
+            timeZone:"Africa/Lagos"
+        }) + " WAT";
+
+
+    // CHECK WINDOWS
+
+    let isOpen = false;
+
+    let nextOpen = null;
+
+
+    for(let w of windows){
+
+        let open = new Date(watNow);
+
+        open.setHours(w.openHour);
+        open.setMinutes(w.openMinute);
+        open.setSeconds(0);
+
+        let close = new Date(watNow);
+
+        close.setHours(w.closeHour);
+        close.setMinutes(w.closeMinute);
+        close.setSeconds(0);
+
+
+        // OPEN NOW
+
+        if(watNow >= open && watNow < close){
+
+            isOpen = true;
+
+        }
+
+
+        // NEXT OPEN
+
+        if(watNow < open){
+
+            if(!nextOpen || open < nextOpen){
+
+                nextOpen = open;
+
+            }
+
+        }
+
+    }
+
+
+    // IF NO NEXT OPEN TODAY
+
+    if(!nextOpen){
+
+        nextOpen = new Date(watNow);
+
+        nextOpen.setDate(nextOpen.getDate() + 1);
+
+        nextOpen.setHours(windows[0].openHour);
+        nextOpen.setMinutes(windows[0].openMinute);
+        nextOpen.setSeconds(0);
+
+    }
+
+
+    // OPEN STATE
+
+    if(isOpen){
+
+        overlay.style.display = "none";
+
+        withdrawBtn.classList.remove("disabled");
+
+        statusText.innerText = "Withdrawals Open";
+
+        statusText.style.color = "#5aff89";
+
+
+        // PHONE VIBRATION
+
+        if(navigator.vibrate){
+
+            navigator.vibrate(300);
+
+        }
+
+    }
+
+    // LOCKED STATE
+
+    else{
+
+        overlay.style.display = "flex";
+
+        withdrawBtn.classList.add("disabled");
+
+        statusText.innerText = "Withdrawals Locked";
+
+        statusText.style.color = "#ff7070";
+
+
+        // COUNTDOWN
+
+        let diff = nextOpen - watNow;
+
+
+        let hrs = Math.floor(diff / 1000 / 60 / 60);
+
+        let mins = Math.floor(diff / 1000 / 60) % 60;
+
+        let secs = Math.floor(diff / 1000) % 60;
+
+
+        count.innerText =
+
+            String(hrs).padStart(2,"0") + ":" +
+
+            String(mins).padStart(2,"0") + ":" +
+
+            String(secs).padStart(2,"0");
+
+    }
+
+},1000);
+
+</script>
+
+
+
+</body>
+</html>

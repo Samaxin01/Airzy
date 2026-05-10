@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airzy-Profile</title>
+<link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+    <div class="popup" id="popup">
+    <div class="popup-title">My Profile</div>
+    <div class="popup-text">
+        Your account details are here. <br> You can also log-out here.
+    </div>
+</div>
+
+
+<div class="header">My Profile</div>
+
+<div class="card">
+    <div class="avatar"><img src="userimg.png" alt=""></div>
+    <h3 id="email">Loading...</h3>
+    <p id="vip">🥇VIP 1</p>
+</div>
+<div onclick="go('withdraw.html')" class="witbtn">Withdraw</div>
+<div class="section">
+    <div class="row">
+        <span>Email</span>
+        <span id="email2">--</span>
+    </div>
+
+    <div class="row">
+        <span>Balance</span>
+        <span id="balance">₦0</span>
+    </div>
+
+    <div class="row">
+        <span>Date Joined</span>
+        <span id="date">--</span>
+    </div>
+
+    <div class="row">
+        <span>Referrals</span>
+        <span id="refs">0</span>
+    </div>
+</div>
+
+
+<div class="logout" onclick="logout()">Logout</div>
+
+<!-- NAV -->
+<!-- NAV -->
+<div class="bottom-nav">
+    <div onclick="go('dashboard.html')"><i class="fa-solid fa-house"></i><br><a href="dashboard.html">Home</a></div>
+    <div onclick="go('task.html')"><i class="fa-solid fa-list"></i><br><a href="task.html">Tasks</a></div>
+    <div onclick="go('convert.html')"><i class="fa-solid fa-wallet"></i><br><a href="convert.html">Convert</a></div>
+    <div onclick="go('referral.html')"><i class="fa-solid fa-users"></i><br><a href="profile.html">Profile</a></div>
+</div>
+
+<script type="module" src="profile.js"></script>
+<script>
+setTimeout(() => {
+
+    const popup = document.getElementById("popup");
+
+    popup.classList.add("show");
+
+    setTimeout(() => {
+        popup.classList.remove("show");
+    }, 13000);
+
+}, 1000);
+</script>
+
+</body>
+</html>

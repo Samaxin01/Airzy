@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airzy-Dashboard</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+ <!-- POPUP -->
+
+<div class="overlay" id="popup">
+
+    <div class="popup">
+
+        <div class="popup-title">
+            Hello User!
+        </div>
+
+        <div class="popup-text">
+            Welcome to Airzy where you earn airtime by completing simple tasks, Referring your friends, daily claim and so on. <br> To know more about Airzy, you can visit the about page.
+        </div>
+
+        <div class="popup-btn" onclick="closePopup()">
+            Okay
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="header">Airzy</div>
+
+<!-- PROFILE -->
+<div class="card">
+    <div id="email">Loading...</div>
+</div>
+
+<!-- BALANCE -->
+<div class="card">
+    <div class="small">Portfolio Value</div>
+    <div class="balance">ARZ<span id="balance">:Loading</span></div>
+</div>
+
+ <div class="grid">
+    <div onclick="showMessage()"><svg class="icon" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22"/></svg><span>Fund</span></div>
+    <div onclick="window.location.href='task.html'"><svg class="icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/></svg><span>Tasks</span></div>
+    <!-- <div onclick="window.location.href='survey.html'"><svg class="icon" viewBox="0 0 24 24"><path d="M3 17h4v4H3v-4zm7-7h4v11h-4V10zm7-5h4v16h-4V5z"/></svg><span>Surveys</span></div> -->
+    <div onclick="window.location.href='referral.html'"><svg class="icon" viewBox="0 0 24 24"><path d="M16 11c1.7 0 3-1.3 3-3S17.7 5 16 5s-3 1.3-3 3 1.3 3 3 3zM8 11c1.7 0 3-1.3 3-3S9.7 5 8 5 5 6.3 5 8s1.3 3 3 3z"/></svg><span>Invite</span></div>
+    <!-- <div onclick="window.location.href='rewards.html'"><svg class="icon" viewBox="0 0 24 24"><path d="M12 17l-5 3 1-5-4-4 5-.7L12 5l3 5.3 5 .7-4 4 1 5z"/></svg><span>Rewards</span></div> -->
+    <!-- <div onclick="window.location.href='checkin.html'"><svg class="icon" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg><span>Check-in</span></div> -->
+    <!-- <div onclick="window.location.href='tutorial.html'"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.9V17h2V9L12 3z"/></svg><span>Tutorials</span></div> -->
+    <div onclick="window.location.href='support.html'"><svg class="icon" viewBox="0 0 24 24"><path d="M12 1a9 9 0 00-9 9v4a3 3 0 003 3h2v-8H6v-2a6 6 0 1112 0v2h-2v8h2a3 3 0 003-3v-4a9 9 0 00-9-9z"/></svg><span>Support</span></div>
+</div>
+
+<div class="card">
+    <div class="small">Daily Bonus</div>
+    
+    <div id="countdown" style="margin:10px 0;color:#888;">
+        Coming Soon...
+    </div>
+
+   
+
+    <div class="btn" id="claimBtn" onclick="claimBonus()">
+        🔒premium users only
+    </div>
+</div>
+
+<!-- GRAPH -->
+<div class="card">
+    <div class="small">Airzy Growth Overview</div>
+    <canvas id="earnChart" height="120"></canvas>
+</div>
+
+<!-- STATS -->
+<div class="grid1">
+
+    <div class="box">
+        <i class="fa-solid fa-coins"></i>
+        <div id="earnings" class="mini">ARZ:0</div>
+        <small class="small">Earnings</small>
+    </div>
+
+    <div class="box">
+        <i class="fa-solid fa-users"></i>
+        <div id="referrals" class="mini">0</div>
+        <small class="small">Referrals</small>
+    </div>
+
+    <div class="box">
+        <i class="fa-solid fa-list-check"></i>
+        <div id="tasks" class="mini">0</div>
+        <small class="small">Tasks</small>
+    </div>
+
+    <div class="box">
+        <i class="fa-solid fa-wallet"></i>
+        <div id="withdrawn" class="mini">ARZ:0</div>
+        <small class="small">Withdrawn</small>
+    </div>
+
+</div>
+
+<!-- ACTIONS -->
+<div class="card">
+   
+    <div class="btn1" onclick="go('referral.html')"><a href="referral.html">👥Referral</a></div>
+</div>
+
+<!-- NAV -->
+<div class="bottom-nav">
+    <div onclick="go('dashboard.html')"><i class="fa-solid fa-house"></i><br><a href="dashboard.html">Home</a></div>
+    <div onclick="go('task.html')"><i class="fa-solid fa-list"></i><br><a href="task.html">Tasks</a></div>
+    <div onclick="go('convert.html')"><i class="fa-solid fa-wallet"></i><br><a href="convert.html">Convert</a></div>
+    <div onclick="go('referral.html')"><i class="fa-solid fa-users"></i><br><a href="profile.html">Profile</a></div>
+</div>
+
+<script type="module" src="dashboard1.js"></script>
+<script src="dashboardpopup.js"></script>
+<script> function showMessage(){
+            alert("Not yet available, Coming soon.....")
+        }
+</script>
+</body>
+</html>

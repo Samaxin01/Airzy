@@ -1,0 +1,79 @@
+body{
+    margin: 0.5em;
+   
+    background: black;
+    font-family:  Inter, Poppins, system-ui, Arial;
+    color: #fff; 
+}
+ .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #ffd600;
+    padding: 18px;
+    border-radius: 16px;
+    backdrop-filter: blur(90px);
+    margin-bottom: 18px;
+    margin: 1em 1em;
+  }
+ .copy-btn {
+    margin-top: 8px;
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    border-radius: 10px;
+    background: #ffd600;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 1s;
+  }
+  .copy-btn:hover { box-shadow: 0 0 18px black; color: white; background: transparent;}
+.txt h3{
+    text-align: center;
+    font-size: 1.3em;
+}
+/* NAV */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #0f0f11;
+    border-top: 1px solid #222;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+}
+
+.bottom-nav div {
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+}
+
+.bottom-nav i {
+    font-size: 18px;
+    color: #ffd600;
+}
+a{
+    text-decoration: none;
+    color: white;
+}
+.glass{
+    background: #0d0d0d;
+    padding: 1em;
+    border-radius: 2em;
+    border: 1px solid #ffffff;
+    margin-bottom: 1em;
+}
+.talk{
+    margin: 1em;
+}
+.txt h5{
+    color: white;
+    background: red;
+    width: 15%;
+    text-align: center;
+    border-radius: 1em;
+    position: relative;
+    left: 1em;
+}

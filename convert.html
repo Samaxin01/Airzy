@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airzy-Convert</title>
+<link rel="stylesheet" href="convert.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- POPUP -->
+
+<div class="overlay" id="popup">
+
+    <div class="popup">
+
+        <div class="popup-title" style="color: white;">
+            Convert 'n Withdraw
+        </div>
+
+        <div class="popup-text">
+            Convert ARZ to be able to withdraw your earnings. <p>Min: 1000 ARZ ∼ ₦100 <br>Max: 2000 ARZ ∼ ₦200 </p>
+        </div>
+
+        <div class="popup-btn" onclick="closePopup()" style="color: black; background: #ffd600;">
+            Understood
+        </div>
+
+    </div>
+
+</div>
+
+    <h2>Convert ARZ</h2>
+
+    <!-- EMAIL -->
+    <div class="card">
+        <div id="email">Loading...</div>
+    </div>
+
+    <!-- NAIRA BALANCE -->
+    <div class="card">
+        <div class="small">ARZ Balance</div>
+        <div class="balance">ARZ<span id="naira">0</span></div>
+    </div>
+
+    <!-- USD BALANCE -->
+    <div class="card">
+        <div class="small">Airtime Balance</div>
+        <div class="balance">₦<span id="usd">0</span></div>
+    </div>
+
+    <!-- CONVERTER -->
+    <div class="card">
+        <div class="small">Convert ARZ → ₦</div>
+
+        <input type="number" id="amount" placeholder="Enter UTG amount">
+        <div class="btn" id="btn" onclick="convert()">Convert</div>
+         <div class="btn" onclick="window.location.href='withdraw.html'">Withdraw</div>
+    </div>
+
+    <div class="txt1"><p>convert and withdraw.</p></div>
+
+</div>
+
+<!-- NAV -->
+<div class="bottom-nav">
+    <div onclick="go('dashboard.html')"><i class="fa-solid fa-house"></i><br><a href="dashboard.html">Home</a></div>
+    <div onclick="go('task.html')"><i class="fa-solid fa-list"></i><br><a href="task.html">Tasks</a></div>
+    <div onclick="go('convert.html')"><i class="fa-solid fa-wallet"></i><br><a href="convert.html">Convert</a></div>
+    <div onclick="go('referral.html')"><i class="fa-solid fa-users"></i><br><a href="profile.html">Profile</a></div>
+</div>
+
+
+<script type="module" src="convert.js"></script>
+<script>
+    // SHOW AFTER 1 SECOND
+
+setTimeout(() => {
+
+    document
+    .getElementById("popup")
+    .classList.add("show");
+
+},1000);
+
+
+// CLOSE
+
+function closePopup(){
+
+    document
+    .getElementById("popup")
+    .classList.remove("show");
+
+}
+
+</script>
+
+</body>
+</html>
